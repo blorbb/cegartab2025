@@ -3,9 +3,7 @@ From Vct Require Import ImportStd.
 
 (** An MCNF box-clause [a -> []b].
 
-    The antecedent is always a positive literal.
-
-    TODO: this isn't necessary for the alg. but does hold for conversion. *)
+    The antecedent is always a positive literal. *)
 Definition t : Type := Atom.t * Lit.t.
 
 

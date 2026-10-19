@@ -78,9 +78,8 @@ Section AllValuations.
     InA eq V vals.
 
 
-  (* TODO: rename this lemma. *)
   (** Every valuation is a subset of the input atms. *)
-  Lemma every_valuation_exact_atms : forall (atms : list Atom.t),
+  Lemma every_valuation_subset_atms : forall (atms : list Atom.t),
     List.Forall (fun V => List.incl V atms) (every_valuation_of_atms atms).
   Proof with try easy; auto with datatypes.
     setoid_rewrite List.Forall_forall.
@@ -118,7 +117,7 @@ Section AllValuations.
       + apply List.in_map_iff in Hval_in_ht as [t' [Ht' Ht'_in]]. subst V.
         unfold nodup. apply List.NoDup_cons.
         * intro Hhead_in. apply Hhead_nin.
-          pose proof (every_valuation_exact_atms tail) as Hatms_of_val.
+          pose proof (every_valuation_subset_atms tail) as Hatms_of_val.
           rewrite List.Forall_forall in Hatms_of_val.
           apply (Hatms_of_val t')...
         * apply IH...
@@ -261,10 +260,10 @@ Section AllValuations.
     set (ev_t := every_valuation_of_atms t) in *.
     apply bind_new_atm_unique...
     intros v Hv_in Hh_in. apply Hh_nin_t.
-    pose proof (every_valuation_exact_atms t) as H.
+    pose proof (every_valuation_subset_atms t) as H.
     rewrite List.Forall_forall in H.
     apply H with (x := v)...
   Qed.
 End AllValuations.
 
-Global Hint Resolve every_valuation_exact_atms every_valuation_nodup atms_in_ev_atms val_with_atms_in_every_val every_valuation_perm every_valuation_unique : ct.
+Global Hint Resolve every_valuation_subset_atms every_valuation_nodup atms_in_ev_atms val_with_atms_in_every_val every_valuation_perm every_valuation_unique : ct.

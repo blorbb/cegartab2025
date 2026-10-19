@@ -285,6 +285,9 @@ Module Make (K : UsualOrderedTypeFull).
     intros. rewrite contains_singletonf. reflexivity.
   Qed.
 
+  Lemma not_contains_empty : forall ks, ~ contains (empty) ks.
+  Proof. easy. Qed.
+
   (** Don't simplify these defs, other modules should use the lemmas above. *)
   Global Opaque empty contains add containsf addf.
 End Make.

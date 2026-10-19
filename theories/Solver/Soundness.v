@@ -164,7 +164,7 @@ Proof with try easy.
   apply Himpl...
 Qed.
 
-(** ** Resolution *)
+(** ** Cut *)
 
 (** Lemmas to prove that [phi /\ x] and [phi /\ ~x] being unsatisfiable implies
     that [phi] is unsatisfiable. *)
@@ -210,7 +210,7 @@ Lemma fst_mc_destruct : forall mc0,
 Proof. intros [|[cpls boxes dias] mc1]; reflexivity. Qed.
 Global Hint Resolve fst_mc_destruct : ct.
 
-Lemma mcnf_resolution : forall mc0 (A : list Lit.t),
+Lemma mcnf_cut : forall mc0 (A : list Lit.t),
   Mcnf.unsatisfiable (Mcnf.add_A mc0 A) ->
   Mcnf.unsatisfiable (Mcnf.add_nA mc0 A) ->
   Mcnf.unsatisfiable mc0.
@@ -226,12 +226,12 @@ Proof with try easy; auto with ct.
   - destruct mc0... cbn in Hforce |- *...
 Qed.
 
-Corollary mcnf_resolution_cs : forall mc0 (cs : list Atom.t),
+Corollary mcnf_cut_cs : forall mc0 (cs : list Atom.t),
   Mcnf.unsatisfiable (Mcnf.add_cs mc0 cs) ->
   Mcnf.unsatisfiable (Mcnf.add_A mc0 (List.map Lit.Pos cs)) ->
   Mcnf.unsatisfiable mc0.
 Proof.
-  intros * Hcs HA. apply mcnf_resolution with (A := (List.map Lit.Pos cs)).
+  intros * Hcs HA. apply mcnf_cut with (A := (List.map Lit.Pos cs)).
   - easy.
   - cbn in *. rewrite List.map_map. cbn. apply Hcs.
 Qed.
@@ -396,7 +396,7 @@ Proof with cbn in *; try easy; auto with datatypes ct typeclass_instances.
   - destruct failed_dia as [c d]; cbn [fst snd] in *.
     cbn [Cct.get_core].
     set (cs := c :: box_culprits mc0 V (Cct.get_core jump_cct)) in *.
-    apply mcnf_resolution_cs with (cs := cs).
+    apply mcnf_cut_cs with (cs := cs).
     (* mc0 /\ ~cs *)
     + clear -IHrs.
       destruct (Mcnf.fst_mc mc0) as [cpls boxes dias] eqn:Hl0_eq.

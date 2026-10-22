@@ -15,16 +15,16 @@ From Vct.Solver Require Import McnfExt.
 Inductive t : Type :=
 | Local (core : Assumptions.t)
 | JumpRestart
-  (** Valuation returned by a sat solver. *)
+  (* Valuation returned by a sat solver. *)
   (V : Valuation.t)
-  (** Failed jump. *)
+  (* Failed jump. *)
   (failed_dia : DiaClause.t)
   (jump_cct : t)
-  (** Failed restart *)
+  (* Failed restart *)
   (rs_cct : t).
 
 
-(* In the jump restart case, gets the core of the restart tableau.
+(** In the jump restart case, gets the core of the restart tableau.
     The jump core has already been used to do the restart (making the
     conflict set). The restart core is for the parent context to use. *)
 Fixpoint get_core (t : t) :=

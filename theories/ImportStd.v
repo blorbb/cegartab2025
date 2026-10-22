@@ -56,7 +56,7 @@ Proof. tauto. Qed.
 Create Rewrite HintDb prop.
 Hint Rewrite or_false_l or_false_r and_true_l and_true_r imp_false_r imp_true_r imp_true_l @imp_true_l_forall not_false not_true @eq_true : prop.
 
-(* Rewriting bool expressions to props *)
+(** Rewriting bool expressions to props *)
 Create Rewrite HintDb bool.
 Hint Rewrite
   Bool.andb_true_iff Bool.andb_false_iff

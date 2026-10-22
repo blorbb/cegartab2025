@@ -313,7 +313,7 @@ Proof.
 Qed.
 
 
-(* Only knowing that _non-reflexive_ successors is enough to know that [mc1] is forced. *)
+(** Only knowing that _non-reflexive_ successors is enough to know that [mc1] is forced. *)
 Lemma force_kt_build_kt_next : forall {W} {R} (M : @Kripke.t W R) w0 mc0,
   Lclauses.force (Kripke.to_kt M) w0 (Mcnf.fst_mc (Mcnf.build_kt mc0)) ->
   (forall w1, R w0 w1 -> Mcnf.force (Kripke.to_kt M) w1 (Mcnf.next_mc (Mcnf.build_kt mc0))) ->
